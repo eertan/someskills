@@ -7,7 +7,9 @@ description: Settle a drafted spec through bounded author and auditor rounds on 
 
 Use `$spec-settle-loop <spec file or directory>` for a written specification with recorded decisions. Optional arguments are `author=provider:model`, `auditor=provider:model`, `experimenter=provider:model`, `rounds=N` and `ledger=path`.
 
-Follow project guidance. Resolve open product intent with the owner. Start only when asked to run the loop. Use only authorized delegation, providers, data access and spending. Obtain any missing authorization before dispatch. Experiments, commits and changes outside the agreed scope require separate authorization.
+If the goal or a foundational design decision is unclear, clarify it with the owner before auditing. When available, suggest Matt Pocock's `grilling` for focused decisions, `grill-with-docs` to refine and record a design, or `wayfinder` for interdependent unknowns. These are optional. Ask directly if needed and leave minor uncertainties for the audit and owner checkpoints.
+
+Follow project guidance. Start only when asked to run the loop. Use only authorized delegation, providers, data access and spending. Obtain any missing authorization before dispatch. Experiments, commits and changes outside the agreed scope require separate authorization.
 
 ## Roles
 

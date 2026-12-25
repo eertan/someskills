@@ -2,6 +2,8 @@
 
 ## Ticket contract
 
+Map the spec's acceptance criteria to the proposed tickets and check for gaps before publishing. Prefer a small end-to-end change that demonstrates useful behavior. Keep a contained change in one ticket. When several tickets must land together to demonstrate a requirement, name the integration check and the ticket responsible for it. Record unresolved decisions and hold affected tickets until those decisions are made.
+
 Create one GitHub issue per independently verifiable outcome. Include scope, non-goals, governing spec sections, interfaces, observable criteria, required checks (including integration), evidence expected and exclusions. For every genuine prerequisite include "Blocked by #n" and create the native GitHub dependency, including on follow-ups. Check for existing edges first. With gh, obtain the blocking issue's database id and add it to the blocked issue.
 
 ```sh
@@ -13,6 +15,7 @@ Verify the resulting graph. Resolve cycles and report unavailable tracker operat
 
 ## Dispatch
 
+- Include paths to any installed Pocock guidance relevant to the worker's role in its brief. Workers can proceed with the role instructions alone if those paths are unavailable.
 - Use the session model by default. Honor authorized model and effort requirements. Check available models before any explicit selection. If a required model or independent worker is unavailable, report the limitation and pause affected work. Record actual selections.
 - Use the host's subagent tools (such as collaboration.spawn_agent). Start workers with fresh context where supported. Provide a self-contained brief with absolute role file path, project instructions, worktree, ticket and spec pointers, base SHA, owned scope, exclusions and checks. Provide necessary excerpts when pointers are inaccessible. Only the coordinator delegates. Give reviewers fresh context independent of the implementation conversation.
 - Recompute eligible tickets after each merge. Require closed blockers and disjoint files and resources across active tickets. Default to at most three concurrent tickets, subject to available slots including reviewers. Use collaboration.list_agents to check capacity. Prioritize review and integration over starting more work.

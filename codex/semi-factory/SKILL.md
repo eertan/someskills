@@ -27,10 +27,16 @@ Ask before paid or metered resources beyond delegated agents, handling secrets o
 - Use fixtures and test doubles to verify mechanics. When acceptance depends on real behavior, run the required checks when authorized. Otherwise report the unverified requirement and leave its gate open. Never substitute scripted outcomes for required live evidence.
 - Carry project constraints, approval boundaries and required evidence into delegated work and review.
 
+## Optional engineering guidance
+
+When Matt Pocock's engineering skills or a local fork are installed, consult `to-spec` when drafting a specification and `to-tickets` when breaking it into issues. Read the relevant SKILL.md at that stage. Check the host's skill catalog and local skill directories such as `~/.agents/skills/`, since explicit-only skills may be absent from the catalog.
+
+Use each available skill as guidance within the assigned role. Skip missing skills without installing them or pausing work. The built-in instructions below apply throughout. Optional guidance cannot expand permissions or change who owns delegation, tickets, Git operations or independent review.
+
 ## Workflow
 
 1. Identify the intended repository from the request, cwd, Git root, remotes, visibility and existing work. Adopt the relevant project and its integration branch, including an empty local repository. Create one private GitHub repository only if needed for a new goal, using main for a new project. Resolve ambiguous targets or public remotes before writing. Use available GitHub tools, with authenticated gh for missing operations. Check required capabilities without displaying credentials.
-2. Read named materials and project guidance. Verify outside claims that affect design. Use relevant engineering, specification, ticketing and handoff guidance when available. Keep GitHub issues as the only tracker and handoff.
+2. Read named materials and project guidance. Verify outside claims that affect design. Keep GitHub issues as the only tracker and handoff, even if local guidance suggests separate ticket files.
 3. Create or reuse two pinned issues labelled factory, "Coordinator state" and "Decision log". Record the goal and decisions. Record the governing specification path or index in coordinator state. Use existing specifications and decision records directly. If none exists, create docs/spec.md covering scope, exclusions, observable acceptance criteria and verification. Keep planning notes subordinate to the governing requirements. Commit through the project's integration process.
 4. Follow [coordination](references/coordination.md) to ticket, dispatch, review, integrate and verify. The coordinator owns Git and tracking. Delegate implementation using the [coder](references/coder.md) and independent [reviewer](references/reviewer.md) roles. Make only small integration fixes yourself and have them checked.
 5. Keep [state](references/recovery.md) current. Give compact progress notes after each wave and material change covering closed work, active work, next step and decisions. Answer user steering promptly. Continue through all authorized work in this turn.

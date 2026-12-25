@@ -60,6 +60,14 @@ Give the agent a measurable target and a budget. It tests each idea on a small s
 
 For either platform, running a role through another provider requires Bash and that provider's authenticated CLI. The provider receives the prompt and project material the role reads. Confirm permission to share those files before enabling a cross-provider role such as `author=codex` in Claude Code.
 
+## Acknowledgments
+
+Semi-factory’s planning workflow draws on a personal fork of [Matt Pocock’s engineering skills](https://github.com/mattpocock/skills). Both versions work independently.
+
+For Codex, the collection is an optional companion. When installed, the coordinator consults `to-spec` and `to-tickets`, coders use `implement`, `tdd` and `diagnosing-bugs` as needed, and reviewers consult `code-review`. Semi-factory uses its built-in guidance for any missing skills.
+
+In Codex, Spec settle loop can suggest `grilling`, `grill-with-docs` or `wayfinder` when the intent behind a spec is still open.
+
 ## License
 
 [MIT](LICENSE)
