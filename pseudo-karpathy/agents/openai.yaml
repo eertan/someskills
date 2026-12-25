@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pseudo-Karpathy"
+  short_description: "Run smoke-first experiments within a hard budget"
+  default_prompt: "Use $pseudo-karpathy with my target rubric and budget to test hypotheses and validate the best improvement."

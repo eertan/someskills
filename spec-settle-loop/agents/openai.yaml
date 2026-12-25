@@ -1,0 +1,5 @@
+interface:
+  display_name: Spec Settle Loop
+  short_description: Settle a spec through author and auditor rounds
+policy:
+  allow_implicit_invocation: false
