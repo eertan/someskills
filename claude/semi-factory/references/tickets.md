@@ -8,6 +8,8 @@ One GitHub issue per outcome that can be verified on its own. Prefer a thin slic
 - the checks to run and the evidence expected;
 - `Blocked by #n` for each real prerequisite.
 
+Before publishing, map every acceptance criterion in the spec to a ticket and fix the gaps. When a requirement can only be shown once several tickets land, name the integration check and the ticket that owns it. Hold tickets that depend on an undecided question.
+
 Also record each prerequisite as a native GitHub dependency, because tools that draw tickets as a graph read the relationship and not the text. The API takes the blocking issue's database id, not its number:
 
 ```sh

@@ -64,9 +64,9 @@ For either platform, running a role through another provider requires Bash and t
 
 Semi-factory’s planning workflow draws on a personal fork of [Matt Pocock’s engineering skills](https://github.com/mattpocock/skills). Both versions work independently.
 
-For Codex, the collection is an optional companion. When installed, the coordinator consults `to-spec` and `to-tickets`, coders use `implement`, `tdd` and `diagnosing-bugs` as needed, and reviewers consult `code-review`. Semi-factory uses its built-in guidance for any missing skills.
+The collection is an optional companion on both platforms. When installed, the coordinator consults `to-spec` and `to-tickets`, coders use `implement`, `tdd` and `diagnosing-bugs` as needed, and reviewers consult `code-review`. Semi-factory uses its built-in guidance for any missing skills. In Claude Code, the coordinator also consults `handoff`.
 
-In Codex, Spec settle loop can suggest `grilling`, `grill-with-docs` or `wayfinder` when the intent behind a spec is still open.
+On both platforms, Spec settle loop can suggest `grilling`, `grill-with-docs` or `wayfinder` when the intent behind a spec is still open.
 
 ## License
 

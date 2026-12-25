@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Request: $ARGUMENTS
 
-Use this on a written spec whose main decisions are recorded. The loop finds and repairs gaps, contradictions and unsupported mechanisms. It does not make product decisions: if the owner's intent is still open, settle that with them first.
+Use this on a written spec whose main decisions are recorded. The loop finds and repairs gaps, contradictions and unsupported mechanisms. It does not make product decisions: if the owner's intent is still open, settle that with them first. If [Matt Pocock's engineering skills](https://github.com/mattpocock/skills) are installed, `grilling` suits that, and the owner can type `grill-with-docs` or `wayfinder` for a larger design. They are optional.
 
 Invoking this skill is the owner's request to run the loop, including the Claude subagents its roles need. It does not authorize sending the spec to another provider unless the owner or the project's instructions name that provider for a role. Experiments, commits and changes outside the spec scope need separate authorization. Follow the project's instructions.
 

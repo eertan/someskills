@@ -50,6 +50,20 @@ These are defaults. The user may name other models or agents when invoking, and 
 
 You do not write feature code. You may make a small fix when integrating, when starting a coder for it would cost more than the fix; have the reviewer check it. Every dispatch comes from you; tell workers not to delegate.
 
+## Optional engineering guidance
+
+This skill works on its own. If [Matt Pocock's engineering skills](https://github.com/mattpocock/skills) or a fork of them are installed, also use:
+
+| Who | Skills |
+|---|---|
+| You | `to-spec` when writing a spec, `to-tickets` when breaking it down, `handoff` when writing the state issue |
+| Coder | `implement`, `tdd` for behavior changes, `diagnosing-bugs` for unexplained failures |
+| Reviewer | `code-review` |
+
+Several of these are explicit-only: they may be missing from your skill list and the `Skill` tool cannot load them. Find each `<name>/SKILL.md` once, in the project's `.claude/skills/`, in `~/.claude/skills/`, or under the plugin's `installPath` in `~/.claude/plugins/installed_plugins.json`, and read the file. Confirm it is from that collection, since other skills share names such as `code-review`. Put the absolute paths a worker needs in its brief.
+
+Skip what is missing, without installing it, asking or pausing. Reading one is not launching its workflow. This skill wins where they differ: the guidance cannot widen authority, move tickets or handoffs out of GitHub issues, or change who owns dispatch, Git and review.
+
 ## Keeping the main thread free
 
 - Start every agent in the background and end your turn while it works. You are woken when it finishes; do not poll or sleep.
@@ -64,8 +78,8 @@ You do not write feature code. You may make a small fix when integrating, when s
 3. **Spec.** Use the project's governing specification when it has one. Otherwise write `docs/spec.md`: outcome, scope, non-goals, requirements with observable acceptance criteria, data contracts, decisions with reasons, and how each requirement will be verified. Where a choice is open and is not money or security, choose, and log it. Commit the spec and record its path in the state issue.
 4. **Tickets.** Break the spec into tickets and publish them as described in [tickets](references/tickets.md). GitHub issues are the only tracker; do not keep a second ticket list in files.
 5. **Waves.** A ticket is ready when its blockers are closed and it shares no files or resources with another ticket in flight. For each ready ticket:
-   1. Dispatch a coder with `isolation: "worktree"`. Give it the absolute path of `references/coder.md`, the issue number, the spec sections that govern it, the expected base SHA, exclusions and the checks to run. Point at the issue and spec; do not paste them. If it reports the wrong base, create a worktree at the right SHA yourself with `git worktree add` and dispatch a coder to that path.
-   2. Dispatch a reviewer in fresh context. Give it the absolute path of `references/reviewer.md`, the coder's worktree path and base SHA, the same issue and spec pointers, exclusions, and the coder's test evidence. Do not pass on the coder's opinion of the work.
+   1. Dispatch a coder with `isolation: "worktree"`. Give it the absolute path of `references/coder.md`, the issue number, the spec sections that govern it, the expected base SHA, exclusions, the checks to run, and the paths of any optional guidance for its role. Point at the issue and spec; do not paste them. If it reports the wrong base, create a worktree at the right SHA yourself with `git worktree add` and dispatch a coder to that path.
+   2. Dispatch a reviewer in fresh context. Give it the absolute path of `references/reviewer.md`, the coder's worktree path and base SHA, the same issue and spec pointers, exclusions, the coder's test evidence, and the path of any optional guidance for its role. Do not pass on the coder's opinion of the work.
    3. Judge the findings. Send supported ones back to the same coder with `SendMessage`, then have the fixes reviewed. Allow two fix rounds. If findings remain, stop the loop: diagnose it yourself, then narrow, split or rewrite the ticket.
    4. Read the diff yourself. Commit only the ticket's changes on a ticket branch, push, and open a pull request that says `Closes #n`. Bring it up to date with the integration branch, run the checks on that result, and wait for required CI. If updating changed the ticket's code materially, have it reviewed again.
    5. Merge, confirm the issue closed, and comment the evidence on it (checks run, tested SHA, review outcome). Remove the worktree once it is clean and merged.
