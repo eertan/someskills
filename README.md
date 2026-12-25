@@ -1,62 +1,64 @@
 # someskills
 
-Three agent skills for [Codex](codex/) and [Claude Code](claude/). Each folder contains all three skills.
+Three skills for [Codex](codex/) and [Claude Code](claude/). Use [Semi-factory](#semi-factory) to deliver a software project, [Spec settle loop](#spec-settle-loop) to review a draft specification, or [Pseudo-Karpathy](#pseudo-karpathy) to test improvements within a budget.
 
-- **Semi-factory** builds a software goal through GitHub issues, subagents and independent review.
-- **Spec settle loop** audits and revises a written spec in bounded rounds.
-- **Pseudo-Karpathy** runs budget-limited experiments against a measurable target.
+## Installation
 
-## Codex skills
+From the repository root, run the commands for your platform. These examples install `pseudo-karpathy`. Substitute `semi-factory` or `spec-settle-loop` to install another skill. Copy the whole directory so supporting files stay together. If you already have a copy, check for local edits first.
 
-Copy each skill directory you want into `~/.agents/skills/`, keeping its supporting files together. For example, from this repository, if the destination does not already exist, run
+**Codex**
 
 ```sh
 mkdir -p ~/.agents/skills
 cp -R codex/pseudo-karpathy ~/.agents/skills/
 ```
 
-### [Semi-factory](codex/semi-factory/SKILL.md)
-
-Coordinate a project through GitHub issues, isolated Git worktrees, independent review and integration. Requires Git, GitHub access and a Codex host with subagents for delivery. The GitHub CLI can supply missing tracker operations. Agree on allowed remote actions before starting.
-
-- `$semi-factory status` inspects existing progress without making changes.
-- `$semi-factory resume` continues the selected project.
-- `$semi-factory Implement the CSV export described in docs/spec.md` starts a goal.
-
-### [Spec settle loop](codex/spec-settle-loop/SKILL.md)
-
-Run `$spec-settle-loop docs/spec.md` to audit and revise a draft in up to five rounds. An independent verifier checks findings before the author edits. The coordinator records decisions and unresolved findings in a ledger. Use a Git checkout with fresh subagent contexts. Cross-provider runs require Bash, the corresponding authenticated CLI and permission to share project material with that provider.
-
-### [Pseudo-Karpathy](codex/pseudo-karpathy/SKILL.md)
-
-Run `$pseudo-karpathy "Reduce p95 latency below 200 ms while passing all tests" "2 CPU-hours, local only, USD 0"` to compare small experiments and confirm the best result on held-out inputs. Supply a measurable target and enforceable limits. The skill describes how to account for usage. It does not include a metering service.
-
-## Claude Code skills
-
-Copy each skill directory you want into `~/.claude/skills/`, keeping its supporting files together. For example, from this repository, if the destination does not already exist, run
+**Claude Code**
 
 ```sh
 mkdir -p ~/.claude/skills
 cp -R claude/pseudo-karpathy ~/.claude/skills/
 ```
 
-These skills start only when you type their command.
+## Skills
 
-### [Semi-factory](claude/semi-factory/SKILL.md)
+Enter these examples in your agent session. Codex uses `$` and Claude Code uses `/`.
 
-Coordinate a project through GitHub issues, background coding and review subagents, and integration. Requires Git and an authenticated GitHub CLI. **Typing the command with a goal or `resume` authorizes Claude to create a private repository if needed, and to push, open pull requests and merge in the goal's repository without asking each time.** It asks before spending money, using credentials or making anything public. Read "Authority" in the skill before starting.
+### Semi-factory
 
-- `/semi-factory status` inspects existing progress without making changes.
-- `/semi-factory resume` continues the existing goal.
-- `/semi-factory Implement the CSV export described in docs/spec.md` starts a goal.
+Turn a goal into GitHub issues, assign implementation and independent review to subagents, and track progress through integration. Delivery requires Git, GitHub access and subagent support.
 
-### [Spec settle loop](claude/spec-settle-loop/SKILL.md)
+**Before starting or resuming**, check the [platform differences](#platform-differences). In Claude Code, either action authorizes pushes and merges in the goal's private repository.
 
-Run `/spec-settle-loop docs/spec.md` to audit and revise a draft in up to five rounds. An independent verifier checks findings before the author edits, and you decide product questions. Works best in a Git checkout. Only Claude models are used by default. Adding `author=codex` requires Bash and an authenticated Codex CLI, and shares the spec with that provider.
+| Action | [Codex](codex/semi-factory/SKILL.md) | [Claude Code](claude/semi-factory/SKILL.md) |
+| --- | --- | --- |
+| Check progress without making changes | `$semi-factory status` | `/semi-factory status` |
+| Start a goal | `$semi-factory Implement CSV export per docs/spec.md` | `/semi-factory Implement CSV export per docs/spec.md` |
+| Continue an existing goal | `$semi-factory resume` | `/semi-factory resume` |
 
-### [Pseudo-Karpathy](claude/pseudo-karpathy/SKILL.md)
+### Spec settle loop
 
-Run `/pseudo-karpathy "Reduce p95 latency below 200 ms while passing all tests" "2 CPU-hours, local only, USD 0"` to compare small experiments and confirm the best result on held-out inputs. Supply a measurable target and enforceable limits. The skill describes how to account for usage. It does not include a metering service.
+Audit and revise a written specification in a Git checkout. An auditor flags defects, a verifier checks each finding, and an author revises the draft. You decide open product questions. A ledger tracks decisions and unresolved findings across rounds. The default limit is five rounds.
+
+- [Codex](codex/spec-settle-loop/SKILL.md) · `$spec-settle-loop docs/spec.md`
+- [Claude Code](claude/spec-settle-loop/SKILL.md) · `/spec-settle-loop docs/spec.md`
+
+### Pseudo-Karpathy
+
+Give the agent a measurable target and a budget. It tests each idea on a small sample, evaluates promising changes on more data, and uses held-out inputs for independent confirmation when available. The skill tracks usage but includes no metering service. It skips jobs whose costs it cannot bound.
+
+- [Codex](codex/pseudo-karpathy/SKILL.md) · `$pseudo-karpathy "Reduce p95 latency below 200 ms while passing all tests" "2 CPU-hours, local only, USD 0"`
+- [Claude Code](claude/pseudo-karpathy/SKILL.md) · `/pseudo-karpathy "Reduce p95 latency below 200 ms while passing all tests" "2 CPU-hours, local only, USD 0"`
+
+## Platform differences
+
+| Feature | Codex | Claude Code |
+| --- | --- | --- |
+| Semi-factory permissions | Uses existing approvals and asks for missing permissions before acting. | A goal or `resume` grants standing permission to create a private repository if needed, manage issues, push branches, open pull requests and merge. Public writes require approval. |
+| GitHub access for Semi-factory | Uses available GitHub tools and falls back to authenticated `gh` for missing operations. | Requires authenticated `gh` to start or resume a goal. |
+| Spec settle loop roles | Prefers a different authorized model from the same provider for the author. Checks changes against local snapshots. | Uses Claude models by default and includes a [snapshot script](claude/spec-settle-loop/scripts/snapshot.sh) to check changes. |
+
+For either platform, running a role through another provider requires Bash and that provider's authenticated CLI. The provider receives the prompt and project material the role reads. Confirm permission to share those files before enabling a cross-provider role such as `author=codex` in Claude Code.
 
 ## License
 
