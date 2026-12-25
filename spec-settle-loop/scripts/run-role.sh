@@ -54,6 +54,8 @@ case "$provider" in
     # default policy an automatic approval reviewer can grant that, and a read-only
     # role was observed creating a file.
     args=(exec -c 'approval_policy="never"' -C "$workdir" -o "$output" --color never)
+    # Experiments can run in scratch directories outside Git. Keep the sandbox active.
+    git -C "$workdir" rev-parse --is-inside-work-tree > /dev/null 2>&1 || args+=(--skip-git-repo-check)
     if [ "$mode" = "read" ]; then
       args+=(-s read-only)
     else
